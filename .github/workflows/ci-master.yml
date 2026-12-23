@@ -21,7 +21,7 @@ jobs:
       - name: Log in to Docker Registry
         uses: docker/login-action@v3
         with:
-          registry: registry.ilyasabdut.loseyourip.com
+          registry: private-registry.ilyasabdut.loseyourip.com
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
@@ -32,7 +32,7 @@ jobs:
           file: Dockerfile
           platforms: linux/arm64
           push: true
-          tags: registry.ilyasabdut.loseyourip.com/log-formatter:latest
+          tags: private-registry.ilyasabdut.loseyourip.com/log-formatter:latest
 
   # deploy-on-vps:
   #   name: Deploy Log Formatter to VPS
@@ -43,7 +43,7 @@ jobs:
   #   steps:
   #     - name: Log in to Docker Registry (on deployment runner/VPS)
   #       run: |
-  #         echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login registry.ilyasabdut.loseyourip.com -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
+  #         echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login private-registry.ilyasabdut.loseyourip.com -u "${{ secrets.REGISTRY_USERNAME }}" --password-stdin
 
   #     - name: Deploy Log Formatter App
   #       run: |

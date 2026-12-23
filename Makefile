@@ -33,7 +33,7 @@ docker-build:
 
 build-push:
 	@echo "Building and pushing Docker image to registry..."
-	docker buildx build --platform linux/arm64 -t registry.ilyasabdut.loseyourip.com/log-formatter:latest --push .
+	docker buildx build --platform linux/arm64 -t private-registry.ilyasabdut.loseyourip.com/log-formatter:latest --push .
 
 docker-up:
 	docker compose up -d
